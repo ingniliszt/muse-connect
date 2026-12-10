@@ -33,6 +33,7 @@ class AppHolder(
 ) {
     var tab by mutableStateOf(Tab.HOME)
     var uiStyle by mutableStateOf(prefs.uiStyle)
+    var colorStyle by mutableStateOf(prefs.colorStyle)
     var themeMode by mutableStateOf(prefs.themeMode)
     var port by mutableStateOf(prefs.port)
     var status by mutableStateOf(Status())
@@ -44,6 +45,11 @@ class AppHolder(
     fun updateUiStyle(style: UiStyle) {
         uiStyle = style
         prefs.uiStyle = style
+    }
+
+    fun updateColorStyle(style: ColorStyle) {
+        colorStyle = style
+        prefs.colorStyle = style
     }
 
     fun updateThemeMode(mode: ThemeMode) {
@@ -164,14 +170,18 @@ fun MuseConnectApp() {
 
     when (holder.uiStyle) {
         UiStyle.MIUIIX -> {
-            val controller = remember(holder.themeMode) {
+            val controller = remember(holder.themeMode, holder.colorStyle) {
+                val green = holder.colorStyle == ColorStyle.KERNELSU_GREEN
                 ThemeController(
                     when (holder.themeMode) {
-                        ThemeMode.SYSTEM -> ColorSchemeMode.MonetSystem
-                        ThemeMode.LIGHT -> ColorSchemeMode.MonetLight
-                        ThemeMode.DARK -> ColorSchemeMode.MonetDark
+                        ThemeMode.SYSTEM ->
+                            if (green) ColorSchemeMode.System else ColorSchemeMode.MonetSystem
+                        ThemeMode.LIGHT ->
+                            if (green) ColorSchemeMode.Light else ColorSchemeMode.MonetLight
+                        ThemeMode.DARK ->
+                            if (green) ColorSchemeMode.Dark else ColorSchemeMode.MonetDark
                     },
-                    keyColor = Color(0xFF3482FF),
+                    keyColor = if (green) Color(0xFF36D167) else Color(0xFF3482FF),
                 )
             }
             MiuixTheme(controller = controller) {

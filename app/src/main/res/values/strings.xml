@@ -49,7 +49,11 @@
     <string name="settings_ui_style">UI Style</string>
     <string name="settings_ui_style_summary">画面のデザインを切り替えます</string>
     <string name="settings_theme">テーマ</string>
-    <string name="settings_theme_summary">配色モード（Monet 動的カラー）</string>
+    <string name="settings_color">カラー</string>
+    <string name="settings_color_summary">配色（UI Style とは独立に切り替え）</string>
+    <string name="color_kernelsu_green">KernelSU 緑</string>
+    <string name="color_material_monet">Material（Monet）</string>
+    <string name="settings_theme_summary">ライト／ダーク</string>
     <string name="theme_system">システム</string>
     <string name="theme_light">ライト</string>
     <string name="theme_dark">ダーク</string>

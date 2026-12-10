@@ -10,12 +10,20 @@ import java.net.ServerSocket
 import java.net.Socket
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
+import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.withContext
 
 const val DEFAULT_PORT = 5555
 const val EXIT_TIMEOUT = -2
 
+/** KernelSU manager HomeMiuix.kt の Working ステータスカード色（緑カラー時に固定使用）。 */
+val KsuGreenCardLight = Color(0xFFDFFAE4)
+val KsuGreenCardDark = Color(0xFF1A3825)
+val KsuGreenBadge = Color(0xFF36D167)
+
 enum class UiStyle { MIUIIX, MATERIAL }
+/** カラー軸（UI Style とは独立）。デフォルトは KernelSU 緑。 */
+enum class ColorStyle { KERNELSU_GREEN, MATERIAL_MONET }
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 enum class Tab { HOME, SETTINGS, HELP }
 
@@ -25,6 +33,13 @@ class Prefs(context: Context) {
     var uiStyle: UiStyle
         get() = if (sp.getString("ui_style", "miuix") == "material") UiStyle.MATERIAL else UiStyle.MIUIIX
         set(value) = sp.edit().putString("ui_style", if (value == UiStyle.MATERIAL) "material" else "miuix").apply()
+
+    var colorStyle: ColorStyle
+        get() = if (sp.getString("color_style", "green") == "monet") ColorStyle.MATERIAL_MONET else ColorStyle.KERNELSU_GREEN
+        set(value) = sp.edit().putString(
+            "color_style",
+            if (value == ColorStyle.MATERIAL_MONET) "monet" else "green",
+        ).apply()
 
     var themeMode: ThemeMode
         get() = when (sp.getInt("theme_mode", 0)) {

@@ -255,11 +255,15 @@ private fun MiuixStatusCard(holder: AppHolder, dark: Boolean) {
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.defaultColors(
                     color = when {
+                        holder.colorStyle == ColorStyle.KERNELSU_GREEN ->
+                            if (dark) KsuGreenCardDark else KsuGreenCardLight
                         isDynamicColor -> colorScheme.secondaryContainerVariant
-                        dark -> Color(0xFF1A3825)
-                        else -> Color(0xFFDFFAE4)
+                        dark -> KsuGreenCardDark
+                        else -> KsuGreenCardLight
                     },
-                    contentColor = if (isDynamicColor) {
+                    contentColor = if (
+                        holder.colorStyle != ColorStyle.KERNELSU_GREEN && isDynamicColor
+                    ) {
                         colorScheme.onSecondaryContainerVariant
                     } else {
                         colorScheme.onSurfaceContainer
@@ -276,10 +280,12 @@ private fun MiuixStatusCard(holder: AppHolder, dark: Boolean) {
                     ) {
                         CheckCircleIcon(
                             modifier = Modifier.size(118.dp),
-                            tint = if (isDynamicColor) {
+                            tint = if (
+                                holder.colorStyle != ColorStyle.KERNELSU_GREEN && isDynamicColor
+                            ) {
                                 colorScheme.primary.copy(alpha = 0.8f)
                             } else {
-                                Color(0xFF36D167)
+                                KsuGreenBadge
                             },
                         )
                     }
@@ -435,6 +441,20 @@ private fun MiuixSettings(holder: AppHolder, onPortClick: () -> Unit, onLicenses
             },
         )
         OverlayDropdownPreference(
+            title = stringResource(R.string.settings_color),
+            summary = stringResource(R.string.settings_color_summary),
+            items = listOf(
+                stringResource(R.string.color_kernelsu_green),
+                stringResource(R.string.color_material_monet),
+            ),
+            selectedIndex = if (holder.colorStyle == ColorStyle.MATERIAL_MONET) 1 else 0,
+            onSelectedIndexChange = { index ->
+                holder.updateColorStyle(
+                    if (index == 1) ColorStyle.MATERIAL_MONET else ColorStyle.KERNELSU_GREEN,
+                )
+            },
+        )
+        OverlayDropdownPreference(
             title = stringResource(R.string.settings_theme),
             summary = stringResource(R.string.settings_theme_summary),
             items = listOf(
@@ -473,7 +493,7 @@ private fun MiuixSettings(holder: AppHolder, onPortClick: () -> Unit, onLicenses
         )
         BasicComponent(
             title = stringResource(R.string.settings_about),
-            summary = "1.1",
+            summary = "1.1.1",
         )
     }
 }

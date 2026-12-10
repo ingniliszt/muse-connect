@@ -45,6 +45,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -56,7 +57,20 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun MaterialShell(holder: AppHolder, dark: Boolean) {
     val context = LocalContext.current
+    val green = holder.colorStyle == ColorStyle.KERNELSU_GREEN
     val colorScheme = when {
+        green && dark -> darkColorScheme(
+            primary = KsuGreenBadge,
+            onPrimary = Color(0xFF06351A),
+            secondaryContainer = KsuGreenCardDark,
+            onSecondaryContainer = Color(0xFFDFFAE4),
+        )
+        green -> lightColorScheme(
+            primary = Color(0xFF178A43),
+            onPrimary = Color.White,
+            secondaryContainer = KsuGreenCardLight,
+            onSecondaryContainer = Color(0xFF0B3D20),
+        )
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && dark -> dynamicDarkColorScheme(context)
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> dynamicLightColorScheme(context)
         dark -> darkColorScheme()
@@ -117,7 +131,7 @@ fun MaterialShell(holder: AppHolder, dark: Boolean) {
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         when (holder.tab) {
-                            Tab.HOME -> MaterialHome(holder) { showCloseConfirm = true }
+                            Tab.HOME -> MaterialHome(holder, dark) { showCloseConfirm = true }
                             Tab.SETTINGS -> MaterialSettings(
                                 holder = holder,
                                 onPortClick = { showPortDialog = true },
@@ -174,7 +188,7 @@ fun MaterialShell(holder: AppHolder, dark: Boolean) {
 }
 
 @Composable
-private fun MaterialHome(holder: AppHolder, onCloseRequest: () -> Unit) {
+private fun MaterialHome(holder: AppHolder, dark: Boolean, onCloseRequest: () -> Unit) {
     val status = holder.status
     val listening = holder.listening
     val colors = MaterialTheme.colorScheme
@@ -183,8 +197,18 @@ private fun MaterialHome(holder: AppHolder, onCloseRequest: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = if (listening) colors.secondaryContainer else colors.surfaceVariant,
-            contentColor = if (listening) colors.onSecondaryContainer else colors.onSurfaceVariant,
+            containerColor = when {
+                listening && holder.colorStyle == ColorStyle.KERNELSU_GREEN ->
+                    if (dark) KsuGreenCardDark else KsuGreenCardLight
+                listening -> colors.secondaryContainer
+                else -> colors.surfaceVariant
+            },
+            contentColor = when {
+                listening && holder.colorStyle == ColorStyle.KERNELSU_GREEN ->
+                    if (dark) KsuGreenCardLight else Color(0xFF0B3D20)
+                listening -> colors.onSecondaryContainer
+                else -> colors.onSurfaceVariant
+            },
         ),
     ) {
         Box(modifier = Modifier.height(140.dp)) {
@@ -220,7 +244,11 @@ private fun MaterialHome(holder: AppHolder, onCloseRequest: () -> Unit) {
                 if (listening) {
                     CheckCircleIcon(
                         modifier = Modifier.size(72.dp),
-                        tint = colors.primary.copy(alpha = 0.8f),
+                        tint = if (holder.colorStyle == ColorStyle.KERNELSU_GREEN) {
+                            KsuGreenBadge
+                        } else {
+                            colors.primary.copy(alpha = 0.8f)
+                        },
                     )
                 } else {
                     ErrorCircleIcon(
@@ -429,6 +457,20 @@ private fun MaterialSettings(
             },
         )
         MaterialDropdownRow(
+            title = stringResource(R.string.settings_color),
+            summary = stringResource(R.string.settings_color_summary),
+            items = listOf(
+                stringResource(R.string.color_kernelsu_green),
+                stringResource(R.string.color_material_monet),
+            ),
+            selectedIndex = if (holder.colorStyle == ColorStyle.MATERIAL_MONET) 1 else 0,
+            onSelected = { index ->
+                holder.updateColorStyle(
+                    if (index == 1) ColorStyle.MATERIAL_MONET else ColorStyle.KERNELSU_GREEN,
+                )
+            },
+        )
+        MaterialDropdownRow(
             title = stringResource(R.string.settings_theme),
             summary = stringResource(R.string.settings_theme_summary),
             items = listOf(
@@ -470,7 +512,7 @@ private fun MaterialSettings(
         )
         ListItem(
             headlineContent = { Text(stringResource(R.string.settings_about)) },
-            supportingContent = { Text("1.1") },
+            supportingContent = { Text("1.1.1") },
         )
     }
 }

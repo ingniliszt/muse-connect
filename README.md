@@ -16,8 +16,9 @@ UI は Miuix と Material3 の 2 スタイル切り替え対応で、Miuix 側�
   - 閉じる：root で `service.adb.tcp.port=-1` に戻し adbd を再起動（確認ダイアログ付き）
 - root 取得可否、Tailscale IP（100.x）、接続先、ワイヤレスデバッグ状態、
   `service.adb.tcp.port` の現在値を表示（5 秒ごとの自動更新＋手動再確認）
-- 設定タブ：UI Style（Miuix / Material）、テーマ（システム／ライト／ダーク、
-  Monet 動的カラー）、ADB ポート番号の変更（1024〜65535、競合チェック付き）
+- 設定タブ：UI Style（Miuix / Material）とカラー（KernelSU 緑 / Material
+  Monet）を別軸で切り替え（デフォルト Miuix ＋ KernelSU 緑）、テーマ
+  （システム／ライト／ダーク）、ADB ポート番号の変更（1024〜65535、競合チェック付き）
 - ヘルプタブ：使い方、Tailscale 連携手順、root と KernelSU 許可の手順、
   セキュリティ注意
 - 日本語／英語対応
@@ -60,6 +61,10 @@ UI は Miuix と Material3 の 2 スタイル切り替え対応で、Miuix 側�
 - `source ~/workspace/tools/android-env.sh && ~/workspace/tools/gradle-9.9.1/bin/gradle assembleRelease`
 
 ## 変更履歴
+
+- v1.1.1：UI Style（Miuix / Material）とカラー（KernelSU 緑 / Material Monet）を
+  別軸の設定に分離。デフォルトは Miuix UI ＋ KernelSU 緑（ステータスカードの
+  淡緑・緑バッジを Monet 動的カラーで上書きしない）
 
 - v1.1：UI Style 切り替え（Miuix / Material）、設定・ヘルプタブ、メイン操作の
   アクションカード化（閉じる時の確認ダイアログ）、ポート変更（競合チェック付き）、

@@ -49,7 +49,11 @@
     <string name="settings_ui_style">UI Style</string>
     <string name="settings_ui_style_summary">Switch the screen design</string>
     <string name="settings_theme">Theme</string>
-    <string name="settings_theme_summary">Color mode (Monet dynamic color)</string>
+    <string name="settings_color">Color</string>
+    <string name="settings_color_summary">Color scheme (independent of UI Style)</string>
+    <string name="color_kernelsu_green">KernelSU green</string>
+    <string name="color_material_monet">Material (Monet)</string>
+    <string name="settings_theme_summary">Light / dark</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
