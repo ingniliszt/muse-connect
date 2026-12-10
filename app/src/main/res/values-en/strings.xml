@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Muse Connect</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_settings">Settings</string>
+    <string name="tab_help">Help</string>
+
+    <string name="status_open_title">Ready to connect</string>
+    <string name="status_open_summary">Listening on %1$s:%2$d</string>
+    <string name="status_open_summary_no_ip">Listening on port %1$d</string>
+    <string name="status_closed_title">Not connected</string>
+    <string name="status_closed_summary">Tap the card below to open the connection</string>
+    <string name="status_closed_no_root">No root: One-click root is required (see Help)</string>
+    <string name="status_checking">Checking…</string>
+
+    <string name="action_open_title">Open connection</string>
+    <string name="action_open_summary">Opens the ADB entry on port %1$d. No pairing code needed</string>
+    <string name="action_close_title">Close connection</string>
+    <string name="action_close_summary">Closes the entry on port %1$d. Current ADB sessions will drop</string>
+    <string name="action_busy">Switching…</string>
+
+    <string name="confirm_close_title">Close the connection?</string>
+    <string name="confirm_close_body">This closes the entry on port %1$d and restarts adbd. Connected ADB sessions will be disconnected.</string>
+    <string name="confirm_close_ok">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+
+    <string name="recheck">Re-check status</string>
+    <string name="recheck_summary">Re-read root, listening state and Tailscale IP</string>
+
+    <string name="info_root">root</string>
+    <string name="info_root_ok">Available</string>
+    <string name="info_root_ng">Unavailable (One-click root and KernelSU grant required; see Help)</string>
+    <string name="info_tailscale_ip">Tailscale IP</string>
+    <string name="info_tailscale_none">Not detected (Tailscale not connected?)</string>
+    <string name="info_endpoint">Endpoint</string>
+    <string name="info_wireless">Wireless debugging</string>
+    <string name="info_wireless_on">ON (not changed by this app)</string>
+    <string name="info_wireless_off">OFF (not changed by this app)</string>
+    <string name="info_unknown">Unknown</string>
+    <string name="info_prop_unset">(unset)</string>
+
+    <string name="msg_opened">Port %1$d is open. The other side can connect now.</string>
+    <string name="msg_closed">Port %1$d is closed.</string>
+    <string name="msg_no_root">Could not obtain root. After One-click root, grant Muse Connect in the KernelSU manager\'s Superuser tab, then try again.</string>
+    <string name="msg_toggle_unconfirmed">Could not confirm the switch result (exit=%1$d). %2$s</string>
+    <string name="msg_timeout">The command timed out. Check whether a KernelSU grant prompt is waiting.</string>
+
+    <string name="settings_ui_style">UI Style</string>
+    <string name="settings_ui_style_summary">Switch the screen design</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_summary">Color mode (Monet dynamic color)</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_port">ADB port</string>
+    <string name="settings_port_summary">Fixed port number (currently %1$d)</string>
+    <string name="settings_port_dialog_title">Change ADB port</string>
+    <string name="settings_port_dialog_body">Enter a free port between 1024 and 65535. If currently open, it reopens on the new port.</string>
+    <string name="settings_port_label">Port number</string>
+    <string name="msg_port_saved">Port changed to %1$d.</string>
+    <string name="msg_port_reopened">Port changed to %1$d and reopened.</string>
+    <string name="msg_port_invalid">Enter a number between 1024 and 65535.</string>
+    <string name="msg_port_in_use">Port %1$d is in use by another process. Choose a different number.</string>
+    <string name="settings_about">Version</string>
+    <string name="settings_licenses">Licenses</string>
+    <string name="settings_licenses_summary">Open source license notices</string>
+
+    <string name="licenses_title">Licenses</string>
+    <string name="licenses_body">Miuix (top.yukonga.miuix.kmp)\nApache License 2.0\n\nJetpack Compose / Material3 / Material Icons (AndroidX)\nApache License 2.0\n\nKotlin / kotlinx-coroutines\nApache License 2.0\n\nThe UI layout references the KernelSU manager design, but no code is copied (KernelSU is GPL-3.0).\n\nThe Android robot is a trademark of Google. This is an unofficial tool, not affiliated with Google or Meta.</string>
+
+    <string name="help_title">How to use</string>
+    <string name="help_overview_title">What this app does</string>
+    <string name="help_overview_body">This app only opens and closes a fixed ADB TCP port (default 5555) on the device. Once open, the other side (PC or VM) can adb connect without a pairing code.\n\nAutomation is limited to opening/closing the port and showing status. It does not automate Tailscale install/login/on-off, obtaining root, pairing, or connecting from the other side.</string>
+    <string name="help_steps_title">Connection steps (Tailscale)</string>
+    <string name="help_steps_body">1. Install Tailscale on both the device and the other side (PC / VM) and sign in to the same tailnet.\n2. Obtain root on the device (in a temp-root setup, One-click root with Shark-en or similar).\n3. Tap \"Open connection\" on this app\'s Home tab.\n4. On the other side, run:\n\nadb connect &lt;Tailscale IP&gt;:%1$d\n\nThe Tailscale IP is shown on the Home tab. Tap \"Close connection\" when done.</string>
+    <string name="help_root_title">Root and the KernelSU grant</string>
+    <string name="help_root_body">Opening/closing the port needs root (setprop service.adb.tcp.port plus an adbd restart).\n\n- In a temp-root setup, rebooting removes root and the open port together. After reboot, One-click root again, then reopen here.\n- The first time, a KernelSU root grant prompt appears. If it does not, or you denied it, grant Muse Connect in the KernelSU manager\'s Superuser tab.\n- \"root unavailable\" on Home means root is missing or not granted to this app.</string>
+    <string name="help_wireless_title">About wireless debugging</string>
+    <string name="help_wireless_body">This app never toggles wireless debugging (adb_wifi_enabled); it only displays its state. It coexists with Shizuku Next and similar tools that rely on wireless debugging.\n\nSwitching restarts adbd, so existing ADB sessions (including wireless-debugging ones) drop once at that moment.</string>
+    <string name="help_security_title">Security notes</string>
+    <string name="help_security_body">Classic ADB on a fixed port is plaintext: anyone who can reach the port can try to connect. Only expose it inside Tailscale, never leave it open on public Wi-Fi, and close it when not in use.\n\nThe port number can be changed in Settings (default 5555) if it conflicts with another app.</string>
+</resources>

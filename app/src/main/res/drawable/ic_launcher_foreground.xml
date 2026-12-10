@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- background -->
+    <path
+        android:fillColor="#14181D"
+        android:pathData="M0,0h108v108h-108z" />
+    <!-- antennae -->
+    <path
+        android:strokeColor="#3DDC84"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M40,38 L31,25" />
+    <path
+        android:strokeColor="#3DDC84"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M64,38 L71,27" />
+    <!-- robot head dome -->
+    <path
+        android:fillColor="#3DDC84"
+        android:pathData="M26,64 A26,26 0 0 1 78,64 Z" />
+    <!-- body bar -->
+    <path
+        android:fillColor="#3DDC84"
+        android:pathData="M32,70 h40 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-40 a4,4 0 0 1 -4,-4 v-6 a4,4 0 0 1 4,-4 Z" />
+    <!-- eyes -->
+    <path
+        android:fillColor="#14181D"
+        android:pathData="M42,52 m-3.4,0 a3.4,3.4 0 1 0 6.8,0 a3.4,3.4 0 1 0 -6.8,0" />
+    <path
+        android:fillColor="#14181D"
+        android:pathData="M62,52 m-3.4,0 a3.4,3.4 0 1 0 6.8,0 a3.4,3.4 0 1 0 -6.8,0" />
+    <!-- Muse spark (8-point asterisk), top right -->
+    <path
+        android:strokeColor="#E8835A"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M82,14 L82,38 M70,26 L94,26 M73.5,17.5 L90.5,34.5 M90.5,17.5 L73.5,34.5" />
+</vector>

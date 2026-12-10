@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Muse Connect</string>
+    <string name="tab_home">ホーム</string>
+    <string name="tab_settings">設定</string>
+    <string name="tab_help">ヘルプ</string>
+
+    <string name="status_open_title">接続可能</string>
+    <string name="status_open_summary">%1$s:%2$d で待ち受け中</string>
+    <string name="status_open_summary_no_ip">ポート %1$d で待ち受け中</string>
+    <string name="status_closed_title">未接続</string>
+    <string name="status_closed_summary">下のカードをタップして接続を開いてください</string>
+    <string name="status_closed_no_root">root 未取得：One-click root が必要です（ヘルプ参照）</string>
+    <string name="status_checking">確認中…</string>
+
+    <string name="action_open_title">接続を開く</string>
+    <string name="action_open_summary">ポート %1$d で ADB の入口を開きます。ペアリングコードは不要になります</string>
+    <string name="action_close_title">接続を閉じる</string>
+    <string name="action_close_summary">ポート %1$d の入口を閉じます。現在の ADB 接続は切れます</string>
+    <string name="action_busy">切り替え中…</string>
+
+    <string name="confirm_close_title">接続を閉じますか？</string>
+    <string name="confirm_close_body">ポート %1$d の入口を閉じ、adbd を再起動します。接続中の ADB セッションは切断されます。</string>
+    <string name="confirm_close_ok">閉じる</string>
+    <string name="cancel">キャンセル</string>
+    <string name="ok">OK</string>
+
+    <string name="recheck">状態を再確認</string>
+    <string name="recheck_summary">root・待ち受け・Tailscale IP を読み直します</string>
+
+    <string name="info_root">root</string>
+    <string name="info_root_ok">取得可能</string>
+    <string name="info_root_ng">取得不可（One-click root と KernelSU の許可が必要。ヘルプ参照）</string>
+    <string name="info_tailscale_ip">Tailscale IP</string>
+    <string name="info_tailscale_none">未検出（Tailscale 未接続？）</string>
+    <string name="info_endpoint">接続先</string>
+    <string name="info_wireless">ワイヤレスデバッグ</string>
+    <string name="info_wireless_on">ON（このアプリでは変更しません）</string>
+    <string name="info_wireless_off">OFF（このアプリでは変更しません）</string>
+    <string name="info_unknown">不明</string>
+    <string name="info_prop_unset">(未設定)</string>
+
+    <string name="msg_opened">ポート %1$d を開きました。相手側から接続できます。</string>
+    <string name="msg_closed">ポート %1$d を閉じました。</string>
+    <string name="msg_no_root">root が取得できませんでした。One-click root のあと、KernelSU マネージャーの「スーパーユーザー」で Muse Connect に許可を付けてからもう一度試してください。</string>
+    <string name="msg_toggle_unconfirmed">切り替え結果を確認できませんでした（exit=%1$d）。%2$s</string>
+    <string name="msg_timeout">コマンドがタイムアウトしました。KernelSU の許可プロンプトが出ていないか確認してください。</string>
+
+    <string name="settings_ui_style">UI Style</string>
+    <string name="settings_ui_style_summary">画面のデザインを切り替えます</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="settings_theme_summary">配色モード（Monet 動的カラー）</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="settings_port">ADB ポート</string>
+    <string name="settings_port_summary">固定ポート番号（現在 %1$d）</string>
+    <string name="settings_port_dialog_title">ADB ポートを変更</string>
+    <string name="settings_port_dialog_body">1024〜65535 の空きポートを指定してください。接続中の場合は新しいポートで開き直します。</string>
+    <string name="settings_port_label">ポート番号</string>
+    <string name="msg_port_saved">ポートを %1$d に変更しました。</string>
+    <string name="msg_port_reopened">ポートを %1$d に変更し、開き直しました。</string>
+    <string name="msg_port_invalid">1024〜65535 の数値を入力してください。</string>
+    <string name="msg_port_in_use">ポート %1$d は他のプロセスが使用中です。別の番号を指定してください。</string>
+    <string name="settings_about">バージョン</string>
+    <string name="settings_licenses">ライセンス</string>
+    <string name="settings_licenses_summary">オープンソースライセンス表記</string>
+
+    <string name="licenses_title">ライセンス</string>
+    <string name="licenses_body">Miuix（top.yukonga.miuix.kmp）\nApache License 2.0\n\nJetpack Compose / Material3 / Material Icons（AndroidX）\nApache License 2.0\n\nKotlin / kotlinx-coroutines\nApache License 2.0\n\n本アプリの UI 構成は KernelSU マネージャーのデザインを参考にしていますが、コードは流用していません（KernelSU は GPL-3.0）。\n\nAndroid ロボットは Google の商標です。本アプリは Google、Meta とは無関係の非公式ツールです。</string>
+
+    <string name="help_title">使い方</string>
+    <string name="help_overview_title">このアプリでできること</string>
+    <string name="help_overview_body">ADB の固定ポート（デフォルト 5555）を端末側で開閉するだけのアプリです。ポートを開くと、相手側（PC や VM）からペアリングコードなしで adb connect できます。\n\n自動化の範囲は「ポートの開閉と状態表示」だけです。Tailscale のインストール・ログイン・ON/OFF、root の取得、ペアリング、相手側の接続操作は自動化しません。</string>
+    <string name="help_steps_title">接続の手順（Tailscale 連携）</string>
+    <string name="help_steps_body">1. 端末と相手側（PC / VM）の両方に Tailscale を入れて、同じ tailnet にログインします。\n2. 端末で root を取得します（temp root 環境では Shark-en 等で One-click root）。\n3. このアプリのホームで「接続を開く」をタップします。\n4. 相手側で次を実行します。\n\nadb connect &lt;Tailscale IP&gt;:%1$d\n\nTailscale IP はホーム画面に表示されます。接続を終えるときは「接続を閉じる」をタップしてください。</string>
+    <string name="help_root_title">root と KernelSU の許可</string>
+    <string name="help_root_body">ポートの開閉には root が必要です（setprop service.adb.tcp.port と adbd 再起動のため）。\n\n・temp root 環境では、再起動のたびに root と一緒にポートも消えます。再起動後は One-click root のあと、このアプリで開き直してください。\n・初回は KernelSU の root 許可プロンプトが出ます。出ない・拒否してしまった場合は、KernelSU マネージャーの「スーパーユーザー」タブで Muse Connect に許可を付けてください。\n・ホームに「root 取得不可」と出る場合は、root 未取得か許可が付いていない状態です。</string>
+    <string name="help_wireless_title">ワイヤレスデバッグについて</string>
+    <string name="help_wireless_body">このアプリはワイヤレスデバッグ（adb_wifi_enabled）を一切切り替えません。状態表示のみです。Shizuku Next 等がワイヤレスデバッグを使っている環境でも、そのまま共存できます。\n\n切り替えの瞬間は adbd を再起動するため、既存の ADB 接続（ワイヤレスデバッグ経由を含む）は一度切れます。</string>
+    <string name="help_security_title">セキュリティ注意</string>
+    <string name="help_security_body">classic ADB（固定ポート）は平文で、ポートに届く相手は誰でも接続を試みられます。必ず Tailscale の中でのみ届く運用にし、公共 Wi-Fi 等で開いたままにしないでください。使わないときは閉じるのが安全です。\n\nポート番号は設定タブで変更できます（デフォルト 5555）。他のアプリと競合する場合は別の番号を使ってください。</string>
+</resources>

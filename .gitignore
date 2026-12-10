@@ -1,0 +1,9 @@
+build/
+app/build/
+.gradle/
+.kotlin/
+*.apk
+debug.keystore
+local.properties
+design/
+SPEC-v1.1.md
